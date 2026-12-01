@@ -1,0 +1,422 @@
+{
+ "settings": {
+  "displayCurrency": "RUB",
+  "rates": {
+   "USD": 1,
+   "USDT": 1,
+   "RUB": 81,
+   "THB": 32.5,
+   "EUR": 0.86
+  },
+  "lastAccountId": "a1"
+ },
+ "accounts": [
+  {
+   "id": "a1",
+   "name": "Наличные",
+   "icon": "💵",
+   "currency": "THB"
+  },
+  {
+   "id": "a2",
+   "name": "Карта",
+   "icon": "💳",
+   "currency": "RUB"
+  },
+  {
+   "id": "a3",
+   "name": "Старый счёт",
+   "icon": "🗄",
+   "currency": "USD",
+   "archived": true
+  }
+ ],
+ "categories": [
+  {
+   "id": "c1",
+   "name": "Продукты",
+   "icon": "🛒",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c2",
+   "name": "Супермаркет",
+   "icon": "🥦",
+   "type": "expense",
+   "parentId": "c1"
+  },
+  {
+   "id": "c3",
+   "name": "Рынок",
+   "icon": "🧺",
+   "type": "expense",
+   "parentId": "c1"
+  },
+  {
+   "id": "c4",
+   "name": "Вода и напитки",
+   "icon": "💧",
+   "type": "expense",
+   "parentId": "c1"
+  },
+  {
+   "id": "c5",
+   "name": "Еда вне дома",
+   "icon": "☕",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c6",
+   "name": "Кофе",
+   "icon": "☕",
+   "type": "expense",
+   "parentId": "c5"
+  },
+  {
+   "id": "c7",
+   "name": "Заведения",
+   "icon": "🍽️",
+   "type": "expense",
+   "parentId": "c5"
+  },
+  {
+   "id": "c8",
+   "name": "Готовая еда и доставка",
+   "icon": "🥡",
+   "type": "expense",
+   "parentId": "c5"
+  },
+  {
+   "id": "c9",
+   "name": "Транспорт",
+   "icon": "🚕",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c10",
+   "name": "Такси",
+   "icon": "🚖",
+   "type": "expense",
+   "parentId": "c9"
+  },
+  {
+   "id": "c11",
+   "name": "Топливо",
+   "icon": "⛽",
+   "type": "expense",
+   "parentId": "c9"
+  },
+  {
+   "id": "c12",
+   "name": "Аренда байка / авто",
+   "icon": "🛵",
+   "type": "expense",
+   "parentId": "c9"
+  },
+  {
+   "id": "c13",
+   "name": "Общественный транспорт",
+   "icon": "🚌",
+   "type": "expense",
+   "parentId": "c9"
+  },
+  {
+   "id": "c14",
+   "name": "Перелёты",
+   "icon": "✈️",
+   "type": "expense",
+   "parentId": "c9"
+  },
+  {
+   "id": "c15",
+   "name": "Жильё",
+   "icon": "🏠",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c16",
+   "name": "Аренда",
+   "icon": "🔑",
+   "type": "expense",
+   "parentId": "c15"
+  },
+  {
+   "id": "c17",
+   "name": "Коммунальные",
+   "icon": "💡",
+   "type": "expense",
+   "parentId": "c15"
+  },
+  {
+   "id": "c18",
+   "name": "Интернет и связь",
+   "icon": "📶",
+   "type": "expense",
+   "parentId": "c15"
+  },
+  {
+   "id": "c19",
+   "name": "Ремонт и быт",
+   "icon": "🛠️",
+   "type": "expense",
+   "parentId": "c15"
+  },
+  {
+   "id": "c20",
+   "name": "Здоровье",
+   "icon": "💊",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c21",
+   "name": "Аптека",
+   "icon": "💊",
+   "type": "expense",
+   "parentId": "c20"
+  },
+  {
+   "id": "c22",
+   "name": "Врачи",
+   "icon": "🩺",
+   "type": "expense",
+   "parentId": "c20"
+  },
+  {
+   "id": "c23",
+   "name": "Спорт",
+   "icon": "🏋️",
+   "type": "expense",
+   "parentId": "c20"
+  },
+  {
+   "id": "c24",
+   "name": "Покупки",
+   "icon": "🛍️",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c25",
+   "name": "Одежда и обувь",
+   "icon": "👕",
+   "type": "expense",
+   "parentId": "c24"
+  },
+  {
+   "id": "c26",
+   "name": "Техника",
+   "icon": "📱",
+   "type": "expense",
+   "parentId": "c24"
+  },
+  {
+   "id": "c27",
+   "name": "Для дома",
+   "icon": "🪴",
+   "type": "expense",
+   "parentId": "c24"
+  },
+  {
+   "id": "c28",
+   "name": "Отдых",
+   "icon": "🎉",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c29",
+   "name": "Кино и события",
+   "icon": "🎬",
+   "type": "expense",
+   "parentId": "c28"
+  },
+  {
+   "id": "c30",
+   "name": "Путешествия",
+   "icon": "🏝️",
+   "type": "expense",
+   "parentId": "c28"
+  },
+  {
+   "id": "c31",
+   "name": "Хобби",
+   "icon": "🎮",
+   "type": "expense",
+   "parentId": "c28"
+  },
+  {
+   "id": "c32",
+   "name": "Личное",
+   "icon": "💅",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c33",
+   "name": "Красота",
+   "icon": "💇",
+   "type": "expense",
+   "parentId": "c32"
+  },
+  {
+   "id": "c34",
+   "name": "Подарки",
+   "icon": "🎁",
+   "type": "expense",
+   "parentId": "c32"
+  },
+  {
+   "id": "c35",
+   "name": "Обучение",
+   "icon": "📚",
+   "type": "expense",
+   "parentId": "c32"
+  },
+  {
+   "id": "c36",
+   "name": "Документы",
+   "icon": "📄",
+   "type": "expense",
+   "parentId": "c32"
+  },
+  {
+   "id": "c37",
+   "name": "Подписки и сервисы",
+   "icon": "🔁",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c38",
+   "name": "Банковские комиссии",
+   "icon": "💳",
+   "type": "expense",
+   "parentId": "c37"
+  },
+  {
+   "id": "c39",
+   "name": "Долги",
+   "icon": "💸",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c40",
+   "name": "Вложения в проекты",
+   "icon": "🚗",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c41",
+   "name": "Покупка",
+   "icon": "🤝",
+   "type": "expense",
+   "parentId": "c40"
+  },
+  {
+   "id": "c42",
+   "name": "Ремонт и запчасти",
+   "icon": "🔧",
+   "type": "expense",
+   "parentId": "c40"
+  },
+  {
+   "id": "c43",
+   "name": "Оформление",
+   "icon": "📄",
+   "type": "expense",
+   "parentId": "c40"
+  },
+  {
+   "id": "c44",
+   "name": "Подготовка к продаже",
+   "icon": "🧽",
+   "type": "expense",
+   "parentId": "c40"
+  },
+  {
+   "id": "c45",
+   "name": "Прочее",
+   "icon": "📦",
+   "type": "expense",
+   "parentId": null
+  },
+  {
+   "id": "c46",
+   "name": "Зарплата",
+   "icon": "💼",
+   "type": "income",
+   "parentId": null
+  },
+  {
+   "id": "c47",
+   "name": "Подработка",
+   "icon": "🧑‍💻",
+   "type": "income",
+   "parentId": null
+  },
+  {
+   "id": "c48",
+   "name": "Доход от проектов",
+   "icon": "🚗",
+   "type": "income",
+   "parentId": null
+  },
+  {
+   "id": "c49",
+   "name": "Продажа",
+   "icon": "💰",
+   "type": "income",
+   "parentId": "c48"
+  },
+  {
+   "id": "c50",
+   "name": "Аренда",
+   "icon": "📅",
+   "type": "income",
+   "parentId": "c48"
+  },
+  {
+   "id": "c51",
+   "name": "Проценты и кешбэк",
+   "icon": "📈",
+   "type": "income",
+   "parentId": null
+  },
+  {
+   "id": "c52",
+   "name": "Подарки",
+   "icon": "🎁",
+   "type": "income",
+   "parentId": null
+  },
+  {
+   "id": "c53",
+   "name": "Возвраты",
+   "icon": "🔄",
+   "type": "income",
+   "parentId": null
+  },
+  {
+   "id": "c54",
+   "name": "Прочее",
+   "icon": "📦",
+   "type": "income",
+   "parentId": null
+  }
+ ],
+ "projects": [
+  {
+   "id": "p1",
+   "name": "Камри",
+   "currency": "RUB"
+  }
+ ],
+ "transactions": []
+}

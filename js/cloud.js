@@ -72,12 +72,26 @@ async function pull() {
   return data;
 }
 
-async function push() {
-  const { data, error } = await supabase.from('user_data')
-    .upsert({ user_id: meta.userId, data: JSON.parse(snapshot()) })
-    .select('updated_at').single();
+// expected — время версии в облаке, поверх которой мы пишем (null — в облаке ещё пусто).
+// Если с тех пор запись кто-то изменил (другое устройство или Telegram-бот), не затираем её:
+// возвращаем false, и синхронизация повторится — скачает новую версию и сольёт с нашей.
+let conflicts = 0;
+async function push(expected) {
+  const body = { user_id: meta.userId, data: JSON.parse(snapshot()) };
+  // Подстраховка: если проверка версии почему-то раз за разом не проходит, пишем как раньше,
+  // чтобы синхронизация не застряла.
+  const q = conflicts >= 3
+    ? supabase.from('user_data').upsert(body)
+    : expected
+    ? supabase.from('user_data').update(body).eq('user_id', meta.userId).eq('updated_at', expected)
+    : supabase.from('user_data').insert(body);
+  const { data, error } = await q.select('updated_at').maybeSingle();
+  // 23505 — строку уже создали с другого устройства, пока мы собирались её создать.
+  if (error?.code === '23505' || (!error && !data)) { conflicts++; return false; }
   if (error) throw error;
+  conflicts = 0;
   markSynced(data.updated_at);
+  return true;
 }
 
 let syncing = false;
@@ -91,9 +105,10 @@ export async function sync() {
   ui.sync = 'syncing';
   try {
     const remote = await pull();
+    let pushed = true;
     if (!remote) {
       // В облаке ещё пусто — загружаем то, что есть на устройстве.
-      await push();
+      pushed = await push(null);
     } else if (remote.updated_at !== meta.syncedAt) {
       // В облаке есть изменения с другого устройства.
       const firstTime = !meta.syncedAt;
@@ -102,14 +117,16 @@ export async function sync() {
         markSynced(remote.updated_at);
       } else if (firstTime || isDirty()) {
         apply(merge(JSON.parse(snapshot()), remote.data));
-        await push();
+        pushed = await push(remote.updated_at);
       } else {
         apply(remote.data);
         markSynced(remote.updated_at);
       }
     } else if (isDirty()) {
-      await push();
+      pushed = await push(meta.syncedAt);
     }
+    // Запись в облаке успела измениться — повторяем: скачаем свежую версию и сольём.
+    if (!pushed) again = true;
     ui.sync = 'ok';
   } catch (e) {
     console.warn('Синхронизация не удалась', e);
