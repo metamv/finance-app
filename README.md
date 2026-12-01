@@ -24,5 +24,6 @@
 | `js/ui.js`, `js/login.js` | мелкие элементы интерфейса, экран входа |
 | `js/money.js` | валюты, даты, калькулятор |
 | `supabase/setup.sql` | однократная настройка базы в Supabase |
+| `bot/` | Telegram-бот: расходы и доходы одним сообщением, см. `bot/README.md` |
 
 Локальный запуск: `python -m http.server 5173` в папке проекта, затем http://localhost:5173.
