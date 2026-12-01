@@ -23,37 +23,55 @@
 ## Установка (один раз, ~15 минут)
 
 1. **База.** Supabase → SQL Editor → вставить весь `supabase/setup.sql` → Run.
-   Скрипт можно выполнять повторно: он добавит функции `add_transaction`,
-   `patch_transaction`, `delete_transaction`, остальное не тронет.
+   Скрипт можно выполнять повторно: он добавит таблицу `bot_access` и функции для бота,
+   остальное не тронет.
 
-2. **Бот.** В Telegram написать [@BotFather](https://t.me/BotFather) → `/newbot` → взять токен.
+2. **Учётка для бота.** У бота свой вход, ваш пароль ему не нужен.
+   Supabase → Authentication → Users → Add user → Create new user:
+   почта любая, например `finance-bot@example.com` (письма на неё не придут, это просто логин),
+   пароль — длинный, сгенерируйте. Отметьте **Auto Confirm User**.
 
-3. **Функция.** Нужен [Node.js](https://nodejs.org) (для `npx`). В папке проекта:
+3. **Доступ бота к вашим данным.** Supabase → SQL Editor, подставить две почты → Run:
+   ```sql
+   insert into public.bot_access (bot_user_id, owner_id)
+   select b.id, o.id from auth.users b, auth.users o
+   where b.email = 'finance-bot@example.com'   -- почта бота из шага 2
+     and o.email = 'ваша@почта'                -- ваша почта от приложения
+   on conflict (bot_user_id) do update set owner_id = excluded.owner_id;
+   ```
+   Что может эта учётка: прочитать счета, категории и операции и добавить, изменить
+   или удалить **одну** операцию за раз. Переписать данные целиком, увидеть чужие данные
+   или войти в приложение под вами она не может. Отозвать доступ:
+   `delete from public.bot_access where bot_user_id = (select id from auth.users where email = 'finance-bot@example.com');`
+
+4. **Бот в Telegram.** Написать [@BotFather](https://t.me/BotFather) → `/newbot` → взять токен.
+
+5. **Функция.** Нужен [Node.js](https://nodejs.org) (для `npx`). В папке проекта:
    ```
    npx supabase login
    npx supabase functions deploy telegram-bot --project-ref ubbrssrvwoldvcfcuesb --no-verify-jwt
    ```
    `--no-verify-jwt` нужен, потому что функцию вызывает Telegram, а не приложение.
-   Вместо проверки входа функция сверяет секрет вебхука (шаг 5).
+   Вместо этого функция сверяет секрет вебхука (шаг 7).
 
-4. **Настройки.** Supabase → Edge Functions → Secrets (или `npx supabase secrets set …`):
+6. **Настройки.** Supabase → Edge Functions → Secrets (или `npx supabase secrets set …`):
 
    | Имя | Что вписать |
    |---|---|
    | `TELEGRAM_BOT_TOKEN` | токен от BotFather |
    | `TELEGRAM_WEBHOOK_SECRET` | любая длинная строка из букв и цифр, придумайте сами |
-   | `FINANCE_EMAIL`, `FINANCE_PASSWORD` | почта и пароль от приложения — бот видит только ваши данные |
+   | `FINANCE_EMAIL`, `FINANCE_PASSWORD` | почта и пароль **учётки бота** из шага 2 |
    | `TIMEZONE` | ваш часовой пояс, например `Asia/Bangkok` или `Europe/Moscow` (для «сегодня» и «вчера») |
-   | `TELEGRAM_ALLOWED_IDS` | ваш Telegram id (шаг 6) |
+   | `TELEGRAM_ALLOWED_IDS` | ваш Telegram id (шаг 8) |
    | `FINANCE_DEFAULT_ACCOUNT_ID` | необязательно: id счёта по умолчанию |
 
-5. **Связать бота с функцией.** Открыть в браузере (подставив токен и секрет):
+7. **Связать бота с функцией.** Открыть в браузере (подставив токен и секрет):
    ```
    https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://ubbrssrvwoldvcfcuesb.supabase.co/functions/v1/telegram-bot&secret_token=<СЕКРЕТ>&allowed_updates=["message","callback_query"]
    ```
    Должно ответить `"ok":true`.
 
-6. **Свой id.** Отправить боту `/id`, вписать число в `TELEGRAM_ALLOWED_IDS`. Пока там пусто,
+8. **Свой id.** Отправить боту `/id`, вписать число в `TELEGRAM_ALLOWED_IDS`. Пока там пусто,
    бот отвечает только на `/id` и ничего не записывает.
 
 ## Проверка и разработка

@@ -37,9 +37,9 @@ const HELP = [
 
 class FinanceError extends Error {}
 
-// ---- Supabase: вход под аккаунтом приложения (те же правила доступа, что у приложения) ----
+// ---- Supabase: вход под отдельной учёткой бота (FINANCE_EMAIL / FINANCE_PASSWORD) ----
 
-let session: { token: string; refresh: string; expires: number; userId: string } | null = null;
+let session: { token: string; refresh: string; expires: number } | null = null;
 
 async function auth(grant: 'password' | 'refresh_token', body: unknown) {
   const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=${grant}`, {
@@ -47,7 +47,7 @@ async function auth(grant: 'password' | 'refresh_token', body: unknown) {
   });
   if (!r.ok) throw new FinanceError(`Не удалось войти в Supabase: ${(await r.text()).slice(0, 200)}`);
   const j = await r.json();
-  session = { token: j.access_token, refresh: j.refresh_token, expires: Date.now() + (j.expires_in - 60) * 1000, userId: j.user.id };
+  session = { token: j.access_token, refresh: j.refresh_token, expires: Date.now() + (j.expires_in - 60) * 1000 };
 }
 
 async function headers() {
@@ -62,13 +62,14 @@ async function headers() {
   return { apikey: SB_KEY, authorization: `Bearer ${session!.token}`, 'content-type': 'application/json' };
 }
 
+// Данные владельца, которому помогает учётка бота (bot_access в supabase/setup.sql).
 async function loadData(): Promise<Data & { transactions?: Tx[] }> {
-  const h = await headers();
-  const r = await fetch(`${SB_URL}/rest/v1/user_data?select=data&user_id=eq.${session!.userId}`, { headers: h });
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/get_data`, { method: 'POST', headers: await headers(), body: '{}' });
+  if (r.status === 404) throw new FinanceError('В базе нет функций для бота. Выполните supabase/setup.sql в Supabase → SQL Editor.');
   if (!r.ok) throw new FinanceError(`Не удалось прочитать данные: ${(await r.text()).slice(0, 200)}`);
-  const rows = await r.json();
-  if (!rows.length) throw new FinanceError('В облаке ещё нет данных. Откройте приложение и войдите — оно их загрузит.');
-  return rows[0].data;
+  const data = await r.json();
+  if (!data) throw new FinanceError('Нет данных: проверьте, что учётка бота привязана к вашей (bot_access) и что приложение хоть раз синхронизировалось.');
+  return data;
 }
 
 async function rpc(name: string, args: unknown): Promise<boolean> {
